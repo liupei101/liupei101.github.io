@@ -400,6 +400,34 @@ blockquote {
   }
 }
 
+#visitor-map {
+  aspect-ratio: 300 / 173;
+
+  path[data-c] {
+    cursor: pointer;
+
+    &:hover {
+      stroke: #312e81;
+    }
+  }
+
+  circle {
+    pointer-events: none;
+  }
+}
+
+#visitor-regions {
+  summary {
+    color: var(--global-theme-color);
+    cursor: pointer;
+  }
+
+  ol {
+    columns: 15rem;
+    font-size: 0.9rem;
+  }
+}
+
 .wechat-modal {
   display: none;
   position: fixed;

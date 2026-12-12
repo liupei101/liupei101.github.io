@@ -1,0 +1,22 @@
+---
+layout: default
+---
+
+<article class="post">
+  <header class="post-header mb-4">
+    <h1 class="post-title">{% if page.inline %}News{% else %}{{ page.title | escape }}{% endif %}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% if page.lang == 'zh-CN' %}{{ page.date | date: "%Y年%-m月%-d日" }}{% else %}{{ page.date | date: "%b %-d, %Y" }}{% endif %}</time>
+      {% if page.read_time %} · {{ page.read_time }}{% endif %}
+      {% if page.translation %}
+        · <a class="text-nowrap" href="{{ page.translation.url | relative_url }}" lang="{{ page.translation.lang }}" hreflang="{{ page.translation.lang }}">{{ page.translation.label }}</a>
+      {% endif %}
+    </p>
+  </header>
+
+  {{ content }}
+
+  {% if page.collection == 'posts' or page.translation %}
+    <p class="mt-5"><a href="{{ '/blog/' | relative_url }}">&larr; {% if page.lang == 'zh-CN' %}全部文章{% else %}All posts{% endif %}</a></p>
+  {% endif %}
+</article>

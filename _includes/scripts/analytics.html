@@ -1,3 +1,7 @@
+{%- if jekyll.environment == 'production' and site.stats4u_id and page.url != '/visitors/' and page.url != '/404.html' -%}
+  <!-- The map widget counts its own page view. -->
+  <img src="https://www.stats4u.net/c/{{ site.stats4u_id }}-980.png" width="1" height="1" alt="">
+{%- endif -%}
 {%- if site.enable_google_analytics -%}
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>

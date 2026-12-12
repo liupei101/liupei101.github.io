@@ -72,6 +72,25 @@ layout: default
 
             </div>
           {%- endif %}
+
+          {% if page.permalink == '/' -%}
+            <div class="text-center small mt-3 mb-4">
+              <span id="vercount_container_site_uv" class="mx-2 text-nowrap">
+                <i class="fas fa-users" aria-hidden="true"></i>
+                Visitors <strong id="vercount_value_site_uv">—</strong>
+              </span>
+              <span id="vercount_container_site_pv" class="mx-2 text-nowrap">
+                <i class="fas fa-eye" aria-hidden="true"></i>
+                Page views <strong id="vercount_value_site_pv">—</strong>
+              </span>
+              <a class="mx-2 text-nowrap" href="{{ '/visitors/' | relative_url }}">
+                <i class="fas fa-globe" aria-hidden="true"></i> Visitor map
+              </a>
+            </div>
+            {% if jekyll.environment == 'production' -%}
+              <script defer src="https://events.vercount.one/js"></script>
+            {%- endif %}
+          {%- endif %}
         </article>
 
 </div>

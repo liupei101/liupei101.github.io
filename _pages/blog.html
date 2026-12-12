@@ -1,0 +1,28 @@
+---
+layout: page
+title: blog
+permalink: /blog/
+description: Research notes on machine learning and biomedicine.
+---
+
+{% if site.posts.size > 0 %}
+  <ul class="post-list">
+    {% for post in site.posts %}
+      <li>
+        <p class="post-meta mb-1">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+          {% if post.read_time %} · {{ post.read_time }}{% endif %}
+          {% if post.translation %}
+            · <a class="text-nowrap" href="{{ post.translation.url | relative_url }}" lang="{{ post.translation.lang }}" hreflang="{{ post.translation.lang }}">{{ post.translation.label }}</a>
+          {% endif %}
+        </p>
+        <h2 class="h4">
+          <a href="{{ post.redirect | default: post.url | relative_url }}">{{ post.title | escape }}</a>
+        </h2>
+        <p class="mb-0">{{ post.description | default: post.excerpt | strip_html | strip | truncate: 200 }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No posts yet. For recent work, see my <a href="{{ '/publications/' | relative_url }}">publications</a>.</p>
+{% endif %}

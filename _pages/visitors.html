@@ -1,0 +1,40 @@
+---
+layout: page
+permalink: /visitors/
+title: Visitor map
+description: Visits to this site by country and region, since tracking began.
+---
+
+{% if jekyll.environment == 'production' %}
+  {% assign map_id = site.stats4u_id %}
+{% else %}
+  {% assign map_id = 'preview' %}
+  <p class="small"><strong>Preview.</strong> This map uses sample data. Local visits are not counted.</p>
+{% endif %}
+
+<figure class="mx-auto">
+  <div id="visitor-map">
+    <script async src="https://www.stats4u.net/js/karte.js" data-s4uid="{{ map_id }}" data-style="map_w" data-params="pal=indigo&amp;kopf=0&amp;skala=1&amp;zahlen=0&amp;orte=1" data-lang="en"></script>
+  </div>
+  <figcaption class="caption">
+    Darker shading indicates more visits. Dots mark approximate city locations.
+    <span id="map-readout" class="d-block mt-2" aria-live="polite"></span>
+  </figcaption>
+</figure>
+
+<noscript><p>Enable JavaScript to view the map, or use the statistics link below.</p></noscript>
+<details class="mb-4" id="visitor-regions" hidden>
+  <summary>Countries and regions shown on the map</summary>
+  <ol class="mt-2"></ol>
+</details>
+
+<p class="text-center">
+  <a href="https://www.stats4u.net/en/live/{{ site.stats4u_id }}">View detailed statistics on Stats4U <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+</p>
+<p class="small mb-4" id="visitor-privacy">
+  Stats4U estimates locations from IP addresses across this site. VPNs and mobile networks can affect accuracy.
+  The homepage counter uses Vercount and counts homepage visits only.
+  <a href="https://www.stats4u.net/en/privacy">Stats4U privacy policy</a>
+</p>
+
+<script defer src="{{ '/assets/js/visitor-map.js' | relative_url | bust_file_cache }}"></script>
